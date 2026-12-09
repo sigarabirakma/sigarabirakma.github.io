@@ -930,7 +930,8 @@ function evaluate(s){
   if(anyPsych) V.caution.push("Psikiyatrik öykü: yakın izlem (EAGLES'ta artmış ciddi nöropsikiyatrik risk yok)");
   if(c.intihar) V.caution.push("İntihar öyküsü: duygudurumu her kontrolde sorgula");
   if(s.meslek){ V.caution.push("Nadiren dikkat/görme bozukluğu: ağır vasıta, pilot ve hava trafik kontrolörlerinde dikkatli başla"); V.score-=3; }
-  if(c.kah||c.ky||c.pah||c.mi6m||c.svo) V.caution.push("Kardiyovasküler hastalık: yeni veya kötüleşen semptomları bildirmesi söylenmeli");
+  if(cvAcute) V.caution.push("Akut kardiyovasküler olay (son 6 hafta MI / unstabil anjina / ciddi aritmi): kontrendike değil, AKS sonrası güvenli kullanılmış (EVITA); kardiyoloji ile birlikte değerlendir, yeni veya kötüleşen semptomları bildirmesi söylenmeli");
+  else if(c.kah||c.ky||c.pah||c.mi6m||c.svo) V.caution.push("Kardiyovasküler hastalık: yeni veya kötüleşen semptomları bildirmesi söylenmeli");
   if(s.alkol==="asiri") V.caution.push("Alkol intoksikasyonunda artış bildirilmiş");
   if(highDep) V.score+=2;
   if((s.deneme||0)>=1 && !s.p_var) { V.score+=2; V.plus.push("Nüks / önceki başarısız denemede maliyet-etkin ve etkili"); }
